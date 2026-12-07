@@ -1,0 +1,15 @@
+export const BILL_PAY_ERROR_IDS = {
+  name: 'validationModel-name',
+  address: 'validationModel-address',
+  city: 'validationModel-city',
+  state: 'validationModel-state',
+  zipCode: 'validationModel-zipCode',
+  phone: 'validationModel-phoneNumber',
+  accountNumber: 'validationModel-account-empty',
+  verifyAccountNumber: 'validationModel-verifyAccount-empty',
+  amount: 'validationModel-amount-empty',
+  notVerifyAccountNumber: 'validationModel-verifyAccount-mismatch',
+  accountNumberInvalid: 'validationModel-account-invalid',
+  verifyAccountNumberInvalid: 'validationModel-verifyAccount-invalid',
+  amountInvalid: 'validationModel-amount-invalid',
+};

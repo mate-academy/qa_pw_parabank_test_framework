@@ -1,0 +1,12 @@
+export const PAYEE_NAME_REQUIRED = 'Payee name is required.';
+export const ADDRESS_REQUIRED = 'Address is required.';
+export const CITY_REQUIRED = 'City is required.';
+export const STATE_REQUIRED = 'State is required.';
+export const ZIP_CODE_REQUIRED = 'Zip Code is required.';
+export const PHONE_REQUIRED = 'Phone number is required.';
+export const ACCOUNT_REQUIRED = 'Account number is required.';
+export const VERIFY_ACCOUNT_REQUIRED = 'Account number is required.';
+export const AMOUNT_REQUIRED = 'The amount cannot be empty.';
+export const ACCOUNT_DID_NOT_MATCH = 'The account numbers do not match.';
+export const INVALID_NUMBER = 'Please enter a valid number.';
+export const INVALID_AMOUNT = 'Please enter a valid amount.';
