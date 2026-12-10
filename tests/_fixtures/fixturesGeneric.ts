@@ -1,15 +1,18 @@
 import { test as base } from '@playwright/test';
-import { Logger } from '../../src/common/logger/Logger';
 import * as allure from 'allure-js-commons';
+import { Logger } from '../../src/common/logger/Logger';
 import { parseTestTreeHierarchy } from '../../src/common/helpers/allureHelpers';
+import { generateNewUserData } from '../../src/common/testData/generateNewUserData';
+import { User } from './fixtureTypes';
 
 export const test = base.extend<
   {
-    infoTestLog;
-    addAllureTestHierarchy;
+    user: User;
+    infoTestLog: string;
+    addAllureTestHierarchy: string;
   },
   {
-    logger;
+    logger: Logger;
   }
 >({
   logger: [
@@ -20,10 +23,16 @@ export const test = base.extend<
     },
     { scope: 'worker' },
   ],
+  user: async ({ logger }, use) => {
+    const user = generateNewUserData(logger);
+
+    await use(user);
+  },
   infoTestLog: [
     async ({ logger }, use, testInfo) => {
-      const indexOfTestSubfolderStart = testInfo.file.indexOf('/tests') + 7;
-      const fileName = testInfo.file.substring(indexOfTestSubfolderStart);
+      const filePath = testInfo.file.replaceAll('\\', '/');
+      const indexOfTestSubfolderStart = filePath.indexOf('/tests') + 7;
+      const fileName = filePath.substring(indexOfTestSubfolderStart);
 
       logger.info(`Test started: ${fileName}`);
 
@@ -35,10 +44,8 @@ export const test = base.extend<
   ],
   addAllureTestHierarchy: [
     async ({ logger }, use, testInfo) => {
-      const fileName = testInfo.file;
-
       const [parentSuite, suite, subSuite] = parseTestTreeHierarchy(
-        fileName,
+        testInfo.file,
         logger,
       );
 
@@ -48,7 +55,7 @@ export const test = base.extend<
         await allure.subSuite(subSuite);
       }
 
-      await use('addAllureTestHierarhy');
+      await use('addAllureTestHierarchy');
     },
     { scope: 'test', auto: true },
   ],

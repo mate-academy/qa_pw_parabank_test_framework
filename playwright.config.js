@@ -12,10 +12,13 @@ import { defineConfig, devices } from '@playwright/test';
  */
 export default defineConfig({
   testDir: './tests',
+  /* Parabank demo is slow sometimes, so timeouts are longer */
+  timeout: 60000,
+  expect: { timeout: 10000 },
   /* Run tests in files in parallel */
   fullyParallel: false,
-  /* Retry on CI only */
-  retries: process.env.CI ? 0 : 0,
+  /* Parabank demo sometimes shows the Cloudflare bot check, so retry once */
+  retries: 1,
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : 1,
   /* Reporter to use. See https://playwright.dev/docs/test-reporters */
@@ -23,7 +26,10 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Base URL to use in actions like `await page.goto('/')`. */
-    // baseURL: https://example.com
+    baseURL: 'https://parabank.parasoft.com/parabank/',
+
+    /* Collect trace for failed tests. See https://playwright.dev/docs/trace-viewer */
+    trace: 'retain-on-failure',
   },
 
   /* Configure projects for major browsers */
