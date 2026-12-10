@@ -28,6 +28,13 @@ npm install -g allure-commandline
 
 ## How to run the tests
 
+Prerequisites (run once in the project root):
+
+```
+npm ci
+npx playwright install
+```
+
 Run all the tests:
 
 ```
@@ -60,11 +67,16 @@ for example `tests/loggedInUser/payments/transferFunds`.
 The Allure hierarchy is added automatically from the folder names.
 Every test registers its own new user, so the tests do not depend on each other.
 
-
 ## How to generate report
 
-The tests save results to the `allure-results` folder
-(Allure requires Java 8 or higher and `allure-commandline`, see the installation steps).
+Prerequisites: Java 8 or higher and the Allure commandline tool:
+
+```
+npm install -g allure-commandline
+allure --version
+```
+
+The tests save results to the `allure-results` folder.
 
 Generate the report and open it in the browser:
 
